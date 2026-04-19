@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HaidarKos</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f9fafb;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 20px 40px;
+    }
+
+    .logo {
+      color: #4CAF50;
+      font-weight: 600;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #4CAF50, #81C784);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      background: white;
+      color: #4CAF50;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* SECTION */
+    section {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.6s;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    /* FEATURES */
+    .features ul {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .features li {
+      list-style: none;
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 12px;
+      width: 180px;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .features li:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    /* IMAGE */
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    /* CTA */
+    .cta {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+    }
+
+    .cta button {
+      background: white;
+      color: #4CAF50;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+      color: white;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .features ul {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <h2 class="logo">HaidarKos</h2>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Temukan Kos Nyaman Tanpa Ribet</h1>
+    <p>Cari kos dekat kampus dengan harga transparan</p>
+    <button>Cari Kos Sekarang</button>
+  </div>
+
+  <!-- INTRO -->
+  <section>
+    <h2>Tentang Pembuat</h2>
+    <p>Website ini dibuat oleh <strong>Muhammad Haidar Al Faris</strong> sebagai bagian dari pengembangan skill di bidang Web UI/UX dan Frontend Development.</p>
+  </section>
+
+  <!-- PROBLEM -->
+  <section>
+    <h2>Masalah</h2>
+    <ul>
+      <li>Susah cari kos sesuai budget</li>
+      <li>Harus survey satu-satu</li>
+      <li>Harga tidak transparan</li>
+    </ul>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2>Fitur Unggulan</h2>
+    <ul>
+      <li>🔍 Smart Search</li>
+      <li>💰 Harga Transparan</li>
+      <li>📍 Lokasi Akurat</li>
+    </ul>
+  </section>
+
+  <!-- HOW -->
+  <section>
+    <h2>Cara Kerja</h2>
+    <ol>
+      <li>Cari lokasi</li>
+      <li>Pilih kos</li>
+      <li>Hubungi pemilik</li>
+    </ol>
+  </section>
+
+  <!-- PREVIEW -->
+  <section>
+    <h2>Tampilan Aplikasi</h2>
+    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3" alt="Preview">
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section>
+    <h2>Apa Kata Mereka</h2>
+    <p>"Bantu banget cari kos tanpa ribet!"</p>
+    <strong>- Mahasiswa</strong>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Siap menemukan kos impianmu?</h2>
+    <button>Mulai Sekarang</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 HaidarKos - Muhammad Haidar Al Faris</p>
+  </footer>
+
+  <!-- ANIMASI -->
+  <script>
+    const sections = document.querySelectorAll("section");
+
+    window.addEventListener("scroll", () => {
+      sections.forEach(section => {
+        const position = section.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if(position < screenHeight - 100){
+          section.classList.add("show");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
